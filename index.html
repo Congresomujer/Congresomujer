@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Congreso Internacional - Rol de Cuidados de las Mujeres (UMA)</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0f172a; /* Azul oscuro profundo */
+            --secondary-purple: #581c87; /* Morado oscuro */
+            --accent-purple: #7e22ce; /* Morado vivo */
+            --light-purple: #f3e8ff; /* Morado muy claro para fondos */
+            --text-main: #334155;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Cabecera / Menú simplificado */
+        header {
+            background: var(--white);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-purple);
+        }
+
+        .btn-inscripcion-nav {
+            background: var(--accent-purple);
+            color: var(--white) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+        }
+
+        /* Hero Section con Ilustración Superpuesta a la Derecha */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            padding: 4rem 2rem 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Imagen decorativa translúcida más pequeña y alineada a la derecha */
+        .hero-bg-illustration {
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            width: min(350px, 35%);
+            opacity: 0.12; /* Sutil para no molestar la lectura */
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: luminosity;
+        }
+
+        /* Asegurar que el contenido esté por encima de la ilustración */
+        .hero > *:not(.hero-bg-illustration) {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-logos img {
+            height: 85px; /* Logos principales institucionales */
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 14px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            max-width: 900px;
+            margin: 0 auto 1rem auto;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .hero-meta div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background: var(--white);
+            color: var(--secondary-purple);
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            background: var(--light-purple);
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1100px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Secciones Generales */
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2.section-title {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2.section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-purple);
+            border-radius: 2px;
+        }
+
+        /* Info Cards Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-purple);
+            overflow-wrap: break-word;
+        }
+
+        .info-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card p, .info-card ul {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .info-card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            margin-bottom: 0.4rem;
+        }
+
+        .info-card a {
+            color: var(--secondary-purple);
+            word-break: break-all;
+        }
+
+        /* Programa Académico */
+        .day-container {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .day-header {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 1.2rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .block-container {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .block-container:last-child {
+            border-bottom: none;
+        }
+
+        .block-time {
+            font-weight: 700;
+            color: var(--accent-purple);
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .block-title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .ponencia-item {
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--light-purple);
+        }
+
+        .ponencia-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .speaker {
+            font-weight: 600;
+            color: var(--secondary-purple);
+        }
+
+        .paper-title {
+            font-style: italic;
+            color: var(--text-main);
+        }
+
+        .break-badge {
+            background: var(--light-purple);
+            color: var(--secondary-purple);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .organizers {
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .hero-logos img {
+                height: 65px;
+            }
+            /* En pantallas móviles se centra ligeramente y se reduce aún más para no estorbar */
+            .hero-bg-illustration {
+                right: 50%;
+                transform: translate(50%, -50%);
+                width: 200px;
+                opacity: 0.08;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de navegación superior -->
+    <header>
+        <div class="header-container">
+            <ul class="nav-links">
+                <li><a href="#informacion">Información</a></li>
+                <li><a href="#programa">Programa</a></li>
+                <li><a href="https://forms.gle/Xa4wxrSHPiwiENkv7" target="_blank" class="btn-inscripcion-nav">Inscríbete</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Sección Hero con Franja Violeta y Fondo Personalizado -->
+    <section class="hero">
+        <!-- Imagen decorativa en formato marca de agua, más pequeña y pegada a la derecha -->
+        <img src="https://i.imgur.com/fh3u903.png" alt="Ilustración Rol de Cuidados" class="hero-bg-illustration">
+
+        <div class="hero-logos">
+            <!-- LOGO UMA -->
+            <img src="LOGO UMA.png" alt="Universidad de Málaga">
+            <!-- LOGO IGIUMA -->
+            <img src="logo IGIUMA.png" alt="IGIUMA">
+        </div>
+
+        <h1>I CONGRESO INTERNACIONAL</h1>
+        <p>“Dimensiones jurídicas, sociales, psicológicas y médicas de la asunción del rol de cuidados de las mujeres”</p>
+        
+        <div class="hero-meta">
+            <div><i class="fa-regular fa-calendar"></i> 29 y 30 de Octubre de 2026</div>
+            <div><i class="fa-solid fa-location-dot"></i> Facultad de Derecho, UMA (Aula de Grados)</div>
+            <div><i class="fa-solid fa-laptop"></i> Modalidad Híbrida (Presencial y Online)</div>
+        </div>
+
+        <a href="https://forms.gle/Xa4wxrSHPiwiENkv7" target="_blank" class="btn-main">Acceder a las Inscripciones</a>
+    </section>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+
+        <!-- Tarjetas de Información Clave -->
+        <section id="informacion" class="info-grid">
+            <div class="info-card">
+                <h3><i class="fa-solid fa-bullhorn"></i> Plazos Importantes</h3>
+                <ul>
+                    <li><strong>Envío de comunicaciones:</strong> Hasta el 1 de octubre de 2026</li>
+                    <li><strong>Plazo de inscripción:</strong> Hasta el 15 de octubre de 2026</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fa-solid fa-file-lines"></i> Comunicaciones</h3>
+                <p>Enviar resumen de máximo 2 páginas al correo: <a href="mailto:congresoroldelamujer@gmail.com">congresoroldelamujer@gmail.com</a></p>
+                <p style="margin-top: 0.5rem;"><strong>Fecha máxima:</strong> 1 de octubre de 2026</p>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fa-solid fa-ticket"></i> Cuotas y Certificación</h3>
+                <ul>
+                    <li><strong>Alumnado:</strong> Gratuita (Grado, Máster, Doctorado)</li>
+                    <li><strong>Cuota general:</strong> 30 Euros</li>
+                    <li>Se expedirá certificado de asistencia.</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fa-solid fa-user-tie"></i> Dirección y Secretaría</h3>
+                <p><strong>Directora:</strong> Belén María Casado Casado</p>
+                <p style="margin-top: 0.3rem;"><strong>Secretaría:</strong> Jesús Martín Fuster</p>
+                <p style="margin-top: 0.5rem;"><strong>Contacto:</strong> <a href="mailto:congresoroldelamujer@gmail.com">congresoroldelamujer@gmail.com</a></p>
+            </div>
+        </section>
+
+        <!-- Programa Académico -->
+        <section id="programa">
+            <h2 class="section-title">Programa Académico</h2>
+
+            <!-- JUEVES 29 DE OCTUBRE -->
+            <div class="day-container">
+                <div class="day-header">Jueves, 29 de Octubre de 2026</div>
+
+                <div class="block-container">
+                    <div class="block-time">9:30 h</div>
+                    <div class="block-title">Acto de Inauguración</div>
+                    <p>Doña María José Berlanga Palomo (Vicerrectora de Igualdad y Política Social, UMA) y Doña Isabel González Ríos (Decana de la Facultad de Derecho, UMA).</p>
+                </div>
+
+                <div class="block-container">
+                    <div class="block-time">10:00 h</div>
+                    <div class="block-title">Primer Bloque: “Cuidados, familia, corresponsabilidad y salud mental: perspectivas desde el Derecho Civil”</div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Belén María Casado Casado</span> (Universidad de Málaga). Título: <span class="paper-title">“Cuidados familiares y obligación alimenticia respecto de los hijos: nuevas perspectivas jurídicas en la organización de las responsabilidades parentales”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Celia Prados García</span> (Universidad de Córdoba). Título: <span class="paper-title">“Incidencia de los patrones de género en el diagnóstico psiquiátrico y el ingreso voluntario”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Belén María Casado Casado</span> (Universidad de Málaga). Título: <span class="paper-title">“Transformación del papel económico de la mujer y evolución de la pensión compensatoria en el Derecho de familia contemporáneo”</span>.
+                    </div>
+                </div>
+
+                <div class="block-container" style="text-align: center;">
+                    <span class="break-badge">11:30 h - Pausa Café</span>
+                </div>
+
+                <div class="block-container">
+                    <div class="block-time">12:00 h</div>
+                    <div class="block-title">Segundo Bloque: “Mujeres, vulnerabilidad y protección jurídica”</div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Alberto Daunis Rodríguez</span> (Universidad de Málaga). Título: <span class="paper-title">“Prisión permanente revisable y mujer ‘no cuidadora’”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Encarnación Bodelón González</span> (Universidad Autónoma de Barcelona / Grupo Antígona). Título: <span class="paper-title">“Las órdenes de protección y el rol de cuidadoras de las mujeres”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">María José Benítez Jiménez</span> (Universidad de Málaga). Título: <span class="paper-title">“Prisión y familia para las mujeres presas”</span>.
+                    </div>
+                </div>
+
+                <div class="block-container" style="text-align: center;">
+                    <span class="break-badge">13:30 h - Pausa Almuerzo</span>
+                </div>
+
+                <div class="block-container">
+                    <div class="block-time">15:00 h</div>
+                    <div class="block-title">Tercer Bloque: “Salud, cuidados y sociedad”</div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Maria Adela Checa Caruana</span> (UDA Psicología, UMA). Título: <span class="paper-title">“La carga mental del cuidado, el precio psicológico de ser mujer”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Beatriz García Díaz</span> (Departamento Fisiología Humana, UMA). Título: <span class="paper-title">“Descuidar para cuidar. El impacto profesional de los cuidados en las carreras biosanitarias”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Celia García Díaz</span> (Facultad de Medicina / Psiquiatra). Título: <span class="paper-title">“Género y salud mental: hacia una perspectiva crítica feminista de los cuidados”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Cristina Alarcón Montenegro</span> (Área Sanitaria Norte Málaga). Título: <span class="paper-title">“El cuidado tiene rostro de mujer: patologías, desigualdades y retos para el sistema sanitario”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Miembro UVIVG</span> (Instituto de Medicina Legal y Ciencias Forenses de Málaga). Título: <span class="paper-title">“Desbordamiento en el cuidado de los hijos en mujeres víctimas de VG”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">María Teresa Martín Palomo</span> (Universidad de Almería). Título: <span class="paper-title">“Hacia una sociedad del cuidado a partir de la interdependencia y de la vulnerabilidad”</span>.
+                    </div>
+                </div>
+
+                <div class="block-container" style="text-align: center;">
+                    <span class="break-badge">17:00 h - Descanso</span>
+                </div>
+
+                <div class="block-container">
+                    <div class="block-time">18:00 h</div>
+                    <div class="block-title">Cuarto Bloque: “Cuidados, domesticidad y feminismo: visiones desde las artes y la literatura” (Mesa Redonda)</div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Carmen Cortés Zaborras</span> (Directora IGIUMA, UMA). Título: <span class="paper-title">“Los cuidados en la obra de Irène Némirovski”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Eva Ramos Frendo</span> (Departamento de Historia del Arte, UMA / IGIUMA). Título: <span class="paper-title">“Discursos visuales del rol de cuidadoras. De los imaginarios artísticos al mundo publicitario”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Belén Ruiz Garrido</span> (Departamento de Historia del Arte, UMA / IGIUMA). Título: <span class="paper-title">“Casas, jaulas, refugios y maternidades en la obra feminista de Madeleine Edberg”</span>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIERNES 30 DE OCTUBRE -->
+            <div class="day-container">
+                <div class="day-header">Viernes, 30 de Octubre de 2026</div>
+
+                <div class="block-container">
+                    <div class="block-time">10:00 h</div>
+                    <div class="block-title">Quinto Bloque: “Trabajo, cuidados y protección económica”</div>
+                    <div class="ponencia-item">
+                        <span class="speaker">María Salas Porras</span> (Universidad de Málaga). Título: <span class="paper-title">“Los cuidados y la mujer: estudio desde la perspectiva jurídico-laboral”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Belén Bahía Almansa</span> (Universidad de Málaga). Título: <span class="paper-title">“Tratamiento tributario en el ámbito de la imposición de los cuidados desarrollados principalmente por las mujeres”</span>.
+                    </div>
+                </div>
+
+                <div class="block-container" style="text-align: center;">
+                    <span class="break-badge">11:00 h - Pausa</span>
+                </div>
+
+                <div class="block-container">
+                    <div class="block-time">11:30 h</div>
+                    <div class="block-title">Sexto Bloque: “Experiencias profesionales e intervención institucional”</div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Cabo 1º Carlos de Luis González</span> (EMUME, Comandancia Guardia Civil Málaga). Título: <span class="paper-title">“Violencia de género y mujer rural”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Lourdes Trujillo Calerón</span> (Diputación de Málaga). Título: <span class="paper-title">“Análisis de la situación de la mujer rural ante la violencia de género. Recursos de la Diputación”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Carmen Alba Díaz</span> (Ayuntamiento Rincón de la Victoria). Título: <span class="paper-title">“El rol de cuidadora de la mujer como estructura de vulnerabilidad de la violencia de género: una aproximación psicológica”</span>.
+                    </div>
+                </div>
+
+                <div class="block-container" style="text-align: center;">
+                    <span class="break-badge">13:00 h - Debate | 13:30 h - Pausa Almuerzo</span>
+                </div>
+
+                <div class="block-container">
+                    <div class="block-time">16:00 h</div>
+                    <div class="block-title">Séptimo Bloque: “La construcción institucional del derecho al cuidado: instituciones, políticas públicas y derechos sociales. Perspectiva internacional”</div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Patricia Galeana</span> (UNAM). Título: <span class="paper-title">“El Estado y la sociedad frente a los cuidados”</span>.
+                    </div>
+                    <div class="ponencia-item">
+                        <span class="speaker">Isabel Cristina Jaramillo Sierra</span> (Universidad de los Andes, Colombia / Red ALAS). Título: <span class="paper-title">“El derecho al cuidado: repensar la distribución social y jurídica del trabajo de cuidados de las mujeres”</span>.
+                    </div>
+                </div>
+
+                <div class="block-container" style="text-align: center;">
+                    <span class="break-badge">17:30 h - Lectura de Comunicaciones</span>
+                </div>
+
+                <div class="block-container">
+                    <div class="block-time">18:30 h</div>
+                    <div class="block-title">Acto de Clausura</div>
+                    <p>Conclusiones del Congreso, Clausura Institucional y Entrega de Certificados.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>I Congreso Internacional sobre el Rol de Cuidados de las Mujeres</strong></p>
+        <p>Universidad de Málaga — Facultad de Derecho</p>
+        <div class="organizers">
+            Organiza: Vicerrectorado de Igualdad y Política Social | Departamento de Derecho Civil, Eclesiástico y Romano | IGIUMA | Con la colaboración de la Diputación de Málaga y otras entidades.
+        </div>
+    </footer>
+
+</body>
+</html>
